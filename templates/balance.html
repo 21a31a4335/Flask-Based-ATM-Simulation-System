@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Balance{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Balance Details</h2>
+
+    <p class="greeting">Hello {{ username }}</p>
+
+    <div class="balance-box">
+        ₹ {{ balance }}
+    </div>
+
+    <form action="/welcome">
+        <button type="submit">Go Home</button>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Welcome {{ username }}</h2>
+
+    <div class="btn-group">
+
+        <form action="/check_balance">
+            <button type="submit">Check Balance</button>
+        </form>
+
+        <form action="/deposit">
+            <button type="submit">Deposit</button>
+        </form>
+
+        <form action="/withdraw">
+            <button type="submit">Withdraw</button>
+        </form>
+
+        <form action="change_pin">
+            <button type="submit">Change PIN</button>
+        </form>
+
+        <form action="bank_statement">
+            <button type="submit">Bank Statement</button>
+        </form>
+
+        <form action="logout">
+            <button class="logout" type="submit">Logout</button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

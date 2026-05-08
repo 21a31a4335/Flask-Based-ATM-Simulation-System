@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Update PIN{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Set New PIN</h2>
+
+    <p class="subtitle">Enter and confirm your new PIN</p>
+
+    <form action="/change_pin2" method="POST">
+
+        <!-- keep backend unchanged -->
+        <input type="hidden" name="u_pin" value="u_pin">
+
+        <div class="form-group">
+            <label for="new_pin">New PIN</label>
+            <input type="password" name="new_pin" id="new_pin"
+                   placeholder="Enter new PIN" required>
+        </div>
+
+        <div class="form-group">
+            <label for="new_pin_check">Confirm PIN</label>
+            <input type="password" name="new_pin_check" id="new_pin_check"
+                   placeholder="Re-enter new PIN" required>
+        </div>
+
+        <button type="submit">Update PIN</button>
+    </form>
+
+    {% if info %}
+        <p class="error">{{ info }}</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

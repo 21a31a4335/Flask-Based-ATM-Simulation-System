@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Verify PIN{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Verify Current PIN</h2>
+
+    <p class="subtitle">Enter your current PIN to continue</p>
+
+    <form action="/change_pin" method="POST">
+
+        <!-- keep backend unchanged -->
+        <input type="hidden" name="c_pin" value="c_pin">
+
+        <div class="form-group">
+            <label for="check_pin">Current PIN</label>
+            <input type="password" name="check_pin" id="check_pin"
+                   placeholder="Enter current PIN" required>
+        </div>
+
+        <button type="submit">Verify</button>
+    </form>
+
+    {% if info %}
+        <p class="error">{{ info }}</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

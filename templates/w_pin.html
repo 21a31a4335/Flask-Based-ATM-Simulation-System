@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Withdraw PIN{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Enter PIN</h2>
+
+    <p class="subtitle">Verify your PIN to continue</p>
+
+    <form action="/withdraw" method="POST">
+        <input type="hidden" name="password" value="password">
+
+        <div class="form-group">
+            <label for="w_pin">PIN</label>
+            <input type="password" name="w_pin" id="w_pin"
+                   placeholder="Enter your PIN" required>
+        </div>
+
+        <button type="submit">Verify</button>
+    </form>
+    {% if info %}
+        <p class="error">{{ info }}</p>
+    {% endif %}
+</div>
+{% endblock %}

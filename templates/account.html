@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Account Details{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Account Details</h2>
+
+    <form action="/account_details" method="POST">
+
+        <div class="form-group">
+            <label for="account_number">Account Number</label>
+            <input type="text" name="account_number" id="account_number"
+                   placeholder="Enter 12-digit account number"
+                   required maxlength="14" minlength="14">
+        </div>
+
+        <button class="button" type="submit">Continue</button>
+    </form>
+
+    {% if info %}
+        <p class="error">{{ info }}</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

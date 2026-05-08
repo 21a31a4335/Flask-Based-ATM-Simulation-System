@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Withdraw Successful{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Withdraw Successful</h2>
+
+    <p class="greeting">Hello {{ username }}</p>
+
+    <p class="success-msg">Amount withdrawn successfully</p>
+
+    <div class="balance-box">
+        ₹ {{ w_amount }}
+    </div>
+
+    <form action="/welcome">
+        <button type="submit">Go Home</button>
+    </form>
+
+</div>
+
+{% endblock %}

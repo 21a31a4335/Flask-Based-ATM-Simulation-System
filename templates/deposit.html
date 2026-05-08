@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Deposit{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Deposit</h2>
+
+    <p class="subtitle">Enter amount to deposit</p>
+
+    <form action="/deposit" method="POST">
+
+        <div class="form-group">
+            <label for="deposit_amount">Amount</label>
+            <input type="number" name="deposit_amount" id="deposit_amount"
+                   placeholder="Enter amount" required>
+        </div>
+
+        <button type="submit">Deposit</button>
+    </form>
+
+    <form action="/welcome">
+        <button class="secondary">Cancel</button>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Withdraw Amount{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Withdraw</h2>
+
+    <p class="subtitle">Enter amount to withdraw</p>
+
+    <form action="/withdrawal" method="POST">
+
+        <!-- keep backend logic -->
+        <input type="hidden" name="w_form" value="w_form">
+
+        <div class="form-group">
+            <label for="withdraw_amount">Amount</label>
+            <input type="number" name="withdraw_amount" id="withdraw_amount"
+                   placeholder="Enter amount" required>
+        </div>
+
+        <button type="submit">Withdraw</button>
+    </form>
+
+    {% if info %}
+        <p class="error">{{ info }}</p>
+    {% endif %}
+
+    <form action="/welcome">
+        <button class="secondary">Cancel</button>
+    </form>
+
+</div>
+
+{% endblock %}

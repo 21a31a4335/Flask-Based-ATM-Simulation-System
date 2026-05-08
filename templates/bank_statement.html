@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Bank Statement{% endblock %}
+
+{% block content %}
+
+<div class="container wide">
+
+    <h2>Bank Statement</h2>
+
+    {% if data %}
+
+    <div class="account-info">
+        <p><strong>Name:</strong> {{ username }}</p>
+        <p><strong>Account No:</strong> {{ account_number }}</p>
+    </div>
+
+    <table class="statement-table">
+
+        <tr>
+            <th>#</th>
+            <th>Transaction</th>
+            <th>Date & Time</th>
+            <th>Amount</th>
+            <th>Before Balance</th>
+            <th>After Balance</th>
+        </tr>
+
+        {% for i in data %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ i[2] }}</td>
+            <td>{{ i[3] }}</td>
+            <td>{{ i[4] }}</td>
+            <td>{{ i[5] }}</td>
+            <td>{{ i[6] }}</td>
+        </tr>
+        {% endfor %}
+
+        <tr class="total-row">
+            <td colspan="4">Total</td>
+            <td>{{ sum_before_balance }}</td>
+            <td>{{ sum_after_balance }}</td>
+        </tr>
+
+    </table>
+
+    {% else %}
+        <p class="error">No transaction history</p>
+    {% endif %}
+
+    <form action="/welcome">
+        <button class="secondary">Back</button>
+    </form>
+
+</div>
+
+{% endblock %}
